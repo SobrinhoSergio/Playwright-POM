@@ -1,63 +1,79 @@
-# Projeto de Automação com Playwright + Page Object Model + Fixtures
+# Projeto de Automação com Playwright
 
-Este projeto utiliza o **Playwright** com a arquitetura **Page Object Model (POM)** e **Fixtures customizadas**, com foco em:
-
-* organização
-* legibilidade
-* reutilização
-* escalabilidade
+Este projeto foi desenvolvido para automatizar testes **E2E (interface)** e **API**, utilizando **Playwright** com organização baseada em **Page Objects**, cobrindo os fluxos de **Login**, **Produtos** e **Carrinho**.
 
 ---
 
-# Tecnologias utilizadas
+## Tecnologias utilizadas
 
-* **JavaScript**
 * **Playwright**
-* **Page Object Model (POM)**
-* **Fixtures customizadas**
+* **JavaScript**
+* **Faker**
+* **Serverest** (API para testes)
 
 ---
 
-# Estrutura do projeto
+## Estrutura do projeto
 
 ```bash
-src/
-├── fixtures/
-│   └── pagesFixture.js
-│
-├── pages/
+POM-PLAYWRIGHT/
+│── pages/
+│   ├── CartPage.js
 │   ├── LoginPage.js
-│   ├── ProductsPage.js
-│   └── CartPage.js
+│   └── ProductsPage.js
 │
-└── tests/
-    ├── login/
-    │   └── login.spec.js
-    │
-    ├── products/
-    │   └── products.spec.js
-    │
-    └── cart/
-        └── cart.spec.js
+│── tests/
+│   ├── api/
+│   │   ├── login.api.spec.js
+│   │   └── products.api.spec.js
+│   │
+│   ├── Cart/
+│   │   └── cart.spec.js
+│   │
+│   ├── Login/
+│   │   └── login.spec.js
+│   │
+│   └── Products/
+│       └── products.spec.js
+│
+│── playwright.config.js
+│── package.json
+│── README.md
 ```
 
 ---
 
-# Page Object Model (POM)
+## Funcionalidades testadas
 
-O projeto utiliza o padrão **Page Object Model**, onde cada página da aplicação possui sua própria classe.
+### Testes UI
 
-Cada classe contém:
+* Login de usuário
+* Adição de produtos ao carrinho
+* Validação do carrinho
 
-* seletores
-* ações
-* validações
+### Testes API
+
+* Autenticação de usuário
+* Cadastro de produtos
+* Validação de respostas da API
 
 ---
 
-# Como executar o projeto
+## Como executar o projeto
 
-## Instalar dependências
+### 1. Clonar o repositório
+
+```bash
+git clone <url-do-repositorio>
+```
+
+### 2. Acessar a pasta do projeto
+
+```bash
+cd POM-PLAYWRIGHT
+```
+
+### 3. Instalar as dependências
 
 ```bash
 npm install
@@ -65,23 +81,55 @@ npm install
 
 ---
 
+## Testes de API
+
+Este projeto utiliza a **Serverest**, uma API criada para testes automatizados.
+
+### Iniciar a API:
+
+```bash
+npx serverest@latest
+```
+
+Após iniciar, a API estará disponível em:
+
+```bash
+http://localhost:3000
+```
+
+Documentação da API:
+
+```bash
+http://localhost:3000/docs
+```
+
+---
+
 ## Executar os testes
+
+### Executar testes com interface gráfica:
+
+```bash
+npx playwright test --ui --headed
+```
+
+### Executar todos os testes no terminal:
 
 ```bash
 npx playwright test
 ```
 
----
-
-## Executar em modo UI
+### Executar apenas testes de API:
 
 ```bash
-npx playwright test --ui
+npx playwright test tests/api
 ```
 
 ---
 
-## Gerar relatório
+## Relatório de testes
+
+Após a execução, o relatório pode ser aberto com:
 
 ```bash
 npx playwright show-report
@@ -89,17 +137,15 @@ npx playwright show-report
 
 ---
 
-# Objetivo do projeto
+## Objetivo
 
-Este projeto foi desenvolvido para praticar:
+Este projeto tem como objetivo praticar:
 
-* automação E2E com Playwright
-* arquitetura Page Object Model
-* uso de Fixtures customizadas
-* boas práticas em testes automatizados
+* Automação de testes E2E
+* Automação de testes de API
+* Estruturação com Page Objects
+* Organização e escalabilidade dos testes com Playwright
 
 ---
 
-# Autor
-
-Projeto desenvolvido para estudos de automação utilizando **Playwright + POM + Fixtures**.
+Feito para fins de estudo e evolução na área de **Qualidade de Software e Automação de Testes**.

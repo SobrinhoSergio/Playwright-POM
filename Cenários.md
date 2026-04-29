@@ -1,6 +1,6 @@
 # 📄 README — BDD Test Scenarios
 
-Automação de testes **End-to-End (E2E)** utilizando **Cypress** na aplicação de demonstração **Sauce Demo**.
+Automação de testes **End-to-End (E2E)** utilizando **Playwright** na aplicação de demonstração **Sauce Demo**.
 
 Os cenários abaixo seguem o padrão **BDD** utilizando **Gherkin**.
 
